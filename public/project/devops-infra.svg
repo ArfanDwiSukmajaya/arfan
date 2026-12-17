@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.18" />
+      <stop offset="65%" stop-color="#09090b" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#27272a" />
+    </pattern>
+  </defs>
+  <rect width="1200" height="720" fill="#09090d" />
+  <rect width="1200" height="720" fill="url(#grid)" />
+  <rect width="1200" height="720" fill="url(#glow)" />
+
+  <!-- Top Header -->
+  <text x="80" y="92" fill="#fbbf24" font-family="monospace" font-size="16" letter-spacing="3">PORTFOLIO-INFRA · DOCKER COMPOSE TOPOLOGY</text>
+  <text x="80" y="130" fill="#ffffff" font-family="sans-serif" font-size="32" font-weight="700">Containerized Multi-Repo Architecture</text>
+
+  <!-- Node 1: Nginx Reverse Proxy -->
+  <rect x="80" y="250" width="230" height="200" rx="16" fill="#121218" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="2" />
+  <circle cx="108" cy="284" r="6" fill="#fbbf24" />
+  <text x="124" cy="289" y="289" fill="#fbbf24" font-family="monospace" font-size="13">GATEWAY :8080</text>
+  <text x="102" y="330" fill="#ffffff" font-family="sans-serif" font-size="22" font-weight="700">Nginx Proxy</text>
+  <text x="102" y="360" fill="#a1a1aa" font-family="monospace" font-size="13">nginx:1.27-alpine</text>
+  <rect x="102" y="388" width="186" height="36" rx="8" fill="#18181f" stroke="#27272a" />
+  <text x="116" y="411" fill="#e4e4e7" font-family="monospace" font-size="12">/ -&gt; FE | /api -&gt; BE</text>
+
+  <!-- Connector Arrows from Nginx -->
+  <path d="M 310 315 C 380 315, 390 225, 460 225" stroke="#fbbf24" stroke-opacity="0.6" stroke-width="2.5" stroke-dasharray="6 6" />
+  <path d="M 310 385 C 380 385, 390 475, 460 475" stroke="#fbbf24" stroke-opacity="0.8" stroke-width="2.5" stroke-dasharray="6 6" />
+
+  <!-- Node 2: Frontend -->
+  <rect x="460" y="140" width="270" height="170" rx="16" fill="#121218" stroke="#3f3f46" stroke-width="1.5" />
+  <circle cx="488" cy="172" r="5" fill="#a1a1aa" />
+  <text x="504" y="177" fill="#a1a1aa" font-family="monospace" font-size="13">PORTFOLIO-FE :80</text>
+  <text x="484" y="216" fill="#ffffff" font-family="sans-serif" font-size="22" font-weight="700">Vue 3 + Three.js</text>
+  <text x="484" y="246" fill="#a1a1aa" font-family="monospace" font-size="13">Vite · TypeScript · GSAP</text>
+  <text x="484" y="278" fill="#71717a" font-family="monospace" font-size="12">Multi-stage Alpine SPA</text>
+
+  <!-- Node 3: Backend -->
+  <rect x="460" y="390" width="270" height="180" rx="16" fill="#121218" stroke="#3f3f46" stroke-width="1.5" />
+  <circle cx="488" cy="422" r="5" fill="#fbbf24" />
+  <text x="504" y="427" fill="#fbbf24" font-family="monospace" font-size="13">PORTFOLIO-BE :4000</text>
+  <text x="484" y="466" fill="#ffffff" font-family="sans-serif" font-size="22" font-weight="700">Fastify + Prisma 7</text>
+  <text x="484" y="496" fill="#a1a1aa" font-family="monospace" font-size="13">Zod · Non-root node user</text>
+  <text x="484" y="528" fill="#71717a" font-family="monospace" font-size="12">db push + auto seed on boot</text>
+
+  <!-- Connector Arrow Backend -> DB -->
+  <path d="M 730 480 L 840 480" stroke="#fbbf24" stroke-opacity="0.8" stroke-width="2.5" stroke-dasharray="6 6" />
+
+  <!-- Node 4: PostgreSQL -->
+  <rect x="840" y="380" width="280" height="200" rx="16" fill="#121218" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="2" />
+  <circle cx="868" cy="414" r="5" fill="#fbbf24" />
+  <text x="884" y="419" fill="#fbbf24" font-family="monospace" font-size="13">PORTFOLIO-DB :5432</text>
+  <text x="864" y="458" fill="#ffffff" font-family="sans-serif" font-size="22" font-weight="700">PostgreSQL 16</text>
+  <text x="864" y="488" fill="#a1a1aa" font-family="monospace" font-size="13">pg_isready healthcheck</text>
+  <rect x="864" y="514" width="232" height="36" rx="8" fill="#18181f" stroke="#27272a" />
+  <text x="880" y="537" fill="#e4e4e7" font-family="monospace" font-size="12">Volume: pgdata (persistent)</text>
+
+  <!-- Bridge Network Footer -->
+  <rect x="80" y="618" width="1040" height="42" rx="10" fill="#111116" stroke="#27272a" />
+  <text x="104" y="644" fill="#a1a1aa" font-family="monospace" font-size="13">bridge network: portfolio-network  ·  depends_on: service_healthy  ·  GET /api/health -&gt; 200 OK</text>
+</svg>

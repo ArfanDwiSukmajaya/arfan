@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { HTMLAttributes } from 'vue';
+import { TabsRoot, type TabsRootEmits, type TabsRootProps, useForwardPropsEmits } from 'reka-ui';
+import { cn } from '@/presentation/lib/utils';
+
+const props = defineProps<TabsRootProps & { class?: HTMLAttributes['class'] }>();
+const emits = defineEmits<TabsRootEmits>();
+const forwarded = useForwardPropsEmits(props, emits);
+</script>
+
+<template>
+  <TabsRoot v-bind="forwarded" :class="cn('w-full', props.class)">
+    <slot />
+  </TabsRoot>
+</template>
