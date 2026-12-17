@@ -157,7 +157,7 @@ onUnmounted(() => {
           </button>
 
           <a
-            href="https://github.com"
+            href="https://github.com/ArfanDwiSukmajaya"
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center gap-1 rounded-lg border border-border bg-card/75 px-3 py-2 text-xs font-medium text-muted-foreground shadow-sm transition-colors hover:border-amber-500/40 hover:text-foreground"
@@ -167,7 +167,7 @@ onUnmounted(() => {
           </a>
 
           <a
-            href="https://linkedin.com"
+            href="https://www.linkedin.com/in/arfandwisukmajaya/"
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center gap-1 rounded-lg border border-border bg-card/75 px-3 py-2 text-xs font-medium text-muted-foreground shadow-sm transition-colors hover:border-amber-500/40 hover:text-foreground"
